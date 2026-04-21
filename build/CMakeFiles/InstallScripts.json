@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/taichi/ShoboGame/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
