@@ -1,0 +1,3 @@
+C:/taichi/ShoboGame/build/CMakeFiles/ShoboGame.dir
+C:/taichi/ShoboGame/build/CMakeFiles/edit_cache.dir
+C:/taichi/ShoboGame/build/CMakeFiles/rebuild_cache.dir
