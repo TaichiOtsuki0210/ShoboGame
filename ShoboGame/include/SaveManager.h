@@ -23,7 +23,9 @@ public:
     bool loadProgress(int &stageId, float &playerX, float &playerY, int &deathCount, float &elapsedTime);
     bool deleteAccount(int targetAccountId);
     std::vector<AccountInfo> getAccountList();
-    bool saveCleared Stage(int stageId);
+    bool saveClearedStage(int stageId);
+    bool deleteProgress(int targetAccountId = 0);
+    int getClearedStage();
 
     int getAccountId() { return accountId; }
     bool isLoggedIn() { return accountId > 0; }

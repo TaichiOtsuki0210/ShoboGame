@@ -1,0 +1,12 @@
+type,x,y,width,height,color
+player,100,572,128,128,
+ground,0,700,512,128,
+ground,768,700,896,128,
+ground,1792,700,896,128,
+ground,2944,700,2304,128,
+trap,1152,572,128,128,red
+trap,1664,700,128,128,green
+spiketrap,2176,572,128,128,
+nomalenemy,3584,572,128,128,
+trap,4352,572,128,128,red
+goal,4864,572,128,128,

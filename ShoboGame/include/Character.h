@@ -11,7 +11,7 @@ public:
     virtual void update();                       // 毎フレームの更新処理
     virtual void draw(sf::RenderWindow &window); // 描画処理
     virtual ~Character();                        // 仮想デストラクタ
-    sf::FloatRect getBounds();                   // 当たり判定用の矩形を返す
+    virtual sf::FloatRect getBounds();                   // 当たり判定用の矩形を返す
 };
 
 #endif

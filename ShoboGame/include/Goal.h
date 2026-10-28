@@ -9,6 +9,9 @@ class Goal : public Character
     Goal();
     void update() override;
     void draw(sf::RenderWindow& window) override;
+
+    sf::Texture goalTexture;
+    std::optional<sf::Sprite> goalSprite;
 };
 
 #endif

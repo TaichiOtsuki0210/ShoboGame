@@ -96,31 +96,61 @@ bool SaveManager::loadProgress(int &stageId, float &playerX, float &playerY,
 bool SaveManager::deleteAccount(int targetAccountId)
 {
     int id = (targetAccountId > 0) ? targetAccountId : accountId;
-    string sql1 = "DELETE FROM progress WHERE account_id = " + to_string(accountId);
+    string sql1 = "DELETE FROM progress WHERE account_id = " + to_string(id);
     string sql2 = "DELETE FROM accounts WHERE id = " + to_string(id);
-    
+
     db->execute(sql1);
     return db->execute(sql2);
 }
 
-bool SaveManager::saveClearedStage(int stageId){
+//クリアしていないステージを最新として残す
+bool SaveManager::saveClearedStage(int stageId)
+{
+    //現在のクリアステージのロード
+    int current = getClearedStage();
+
+    //今のクリアステージより大きい場合のみ更新
+    if(stageId > current){
     string sql = "UPDATE progress SET cleared_stage = " + to_string(stageId) +
                  " WHERE account_id = " + to_string(accountId);
     return db->execute(sql);
+    }
+    return true;
 }
 
+int SaveManager::getClearedStage()
+{
+    string sql = "SELECT cleared_stage FROM progress WHERE account_id = " + to_string(accountId);
+
+    if (mysql_query(db->getConnection(), sql.c_str()))
+    {
+        return 0;
+    }
+
+    MYSQL_RES *result = mysql_store_result(db->getConnection());
+    MYSQL_ROW row = mysql_fetch_row(result);
+
+    int cleared = 0;
+    if (row && row[0])
+    {
+        cleared = stoi(row[0]);
+    }
+
+    mysql_free_result(result);
+    return cleared;
+}
 // アカウントの状態を返す
 vector<AccountInfo> SaveManager::getAccountList()
 {
     vector<AccountInfo> list;
 
     string sql = "SELECT a.id, a.username, "
-             "MAX(p.stage_id) as stage_id, "
-             "MAX(p.death_count) as death_count "
-             "FROM accounts a "
-             "LEFT JOIN progress p ON a.id = p.account_id "
-             "GROUP BY a.id, a.username "
-             "ORDER BY MAX(p.saved_at) DESC";
+                 "MAX(p.stage_id) as stage_id, "
+                 "MAX(p.death_count) as death_count "
+                 "FROM accounts a "
+                 "LEFT JOIN progress p ON a.id = p.account_id "
+                 "GROUP BY a.id, a.username "
+                 "ORDER BY MAX(p.saved_at) DESC";
 
     if (mysql_query(db->getConnection(), sql.c_str()))
     {

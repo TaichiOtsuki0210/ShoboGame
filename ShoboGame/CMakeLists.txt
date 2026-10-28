@@ -3,7 +3,7 @@ project(ShoboGame)
 
 set(CMAKE_CXX_STANDARD 17)
 
-find_package(SFML 3 COMPONENTS Graphics Window System REQUIRED)
+find_package(SFML 3 COMPONENTS Graphics Window System Audio REQUIRED)
 
 set(MYSQL_INCLUDE_DIR "C:/Program Files/MySQL/MySQL Server 8.0/include")
 set(MYSQL_LIB "C:/Program Files/MySQL/MySQL Server 8.0/lib/libmysql.lib")
@@ -18,10 +18,14 @@ add_executable(ShoboGame
     src/SaveManager.cpp
     src/DatabaseManager.cpp
     src/Goal.cpp
-
+    src/FallGround.cpp
+    src/NomalEnemy.cpp
+    src/Particle.cpp
+    src/ParticleManager.cpp
+    src/SpikeTrap.cpp
 )
 
-target_link_libraries(ShoboGame SFML::Graphics SFML::Window SFML::System ${MYSQL_LIB})
+target_link_libraries(ShoboGame SFML::Graphics SFML::Window SFML::System SFML::Audio ${MYSQL_LIB})
 
 target_include_directories(ShoboGame
     PUBLIC
